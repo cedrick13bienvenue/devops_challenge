@@ -1,10 +1,8 @@
 #!/bin/bash
 
-# SysAdmin Starter Pack - Environment Setup
-
 DIRS=("logs" "configs" "scripts")
 
-# 1. Create directories (with existence check)
+# 1. creating directories
 for dir in "${DIRS[@]}"; do
   if [ -d "$dir" ]; then
     echo "Directory already exists: $dir"
@@ -14,7 +12,7 @@ for dir in "${DIRS[@]}"; do
   fi
 done
 
-# 2 & 3. Create files and add sample content (only if they don't exist)
+# 2 & 3. creating files and adding sample content
 if [ ! -f logs/system.log ]; then
   touch logs/system.log
   echo "System log initialized." > logs/system.log
@@ -31,7 +29,7 @@ if [ ! -f scripts/backup.sh ]; then
   echo "echo 'Running backup...'" >> scripts/backup.sh
 fi
 
-# 4. Set permissions
+# 4. setting permissions
 chmod 644 logs/system.log      # rw-r--r--
 chmod 444 configs/app.conf     # r--r--r--
 chmod 755 scripts/backup.sh    # rwxr-xr-x
@@ -40,7 +38,7 @@ echo ""
 echo "Setup complete!"
 echo ""
 
-# 5. Display structure and permissions
+# 5. displaying structure and permissions
 echo "Directory Structure:"
 find . | sort
 
