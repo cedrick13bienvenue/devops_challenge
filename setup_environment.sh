@@ -40,7 +40,7 @@ echo ""
 
 # 5. displaying structure and permissions
 echo "Directory Structure:"
-find . | sort
+tree .
 
 echo ""
 echo "Permissions Overview:"
